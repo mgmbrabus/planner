@@ -85,4 +85,64 @@ public class TasksTest {
 
         Assertions.assertArrayEquals(expected, actual);
     }
+    @Test
+    public void shouldFindSeveralTasks() {
+        Todos todos = new Todos();
+
+        SimpleTask simpleTask = new SimpleTask(
+                1,
+                "Купить Хлеб"
+        );
+
+        Epic epic = new Epic(
+                2,
+                new String[]{"Молоко", "Хлеб"}
+        );
+
+        Meeting meeting = new Meeting(
+                3,
+                "Выкатка версии",
+                "Нетобанк",
+                "Завтра"
+        );
+
+        todos.add(simpleTask);
+        todos.add(epic);
+        todos.add(meeting);
+
+        Task[] expected = {simpleTask, epic};
+        Task[] actual = todos.search("Хлеб");
+
+        Assertions.assertArrayEquals(expected, actual);
+    }
+    @Test
+    public void shouldFindNoTasks() {
+        Todos todos = new Todos();
+
+        SimpleTask simpleTask = new SimpleTask(
+                1,
+                "Позвонить родителям"
+        );
+
+        Epic epic = new Epic(
+                2,
+                new String[]{"Молоко", "Яйца"}
+        );
+
+        Meeting meeting = new Meeting(
+                3,
+                "Выкатка версии",
+                "Нетобанк",
+                "Завтра"
+        );
+
+        todos.add(simpleTask);
+        todos.add(epic);
+        todos.add(meeting);
+
+        Task[] expected = {};
+        Task[] actual = todos.search("Автомобиль");
+
+        Assertions.assertArrayEquals(expected, actual);
+    }
 }
